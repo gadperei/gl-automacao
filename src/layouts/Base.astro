@@ -157,6 +157,9 @@ const jsonLd = JSON.stringify(dadosEstruturados(site)).replace(/</g, '\\u003c');
   .trilho {
     display: flex;
     overflow-x: auto;
+    /* Sem isto o navegador deixa rolar para baixo quando uma tela é mais alta que o trilho,
+       e no celular o dedo "puxa" o print para cima, deixando a tela do notebook vazia. */
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
   }

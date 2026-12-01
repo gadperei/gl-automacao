@@ -1,9 +1,10 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { site } from '../src/data/site';
 
 // Lê o HTML gerado pelo `astro build` (o `npm test` roda o build antes).
 const html = readFileSync('dist/index.html', 'utf8');
+const css = readdirSync('dist/_astro').filter((f) => f.endsWith('.css')).map((f) => readFileSync('dist/_astro/' + f, 'utf8')).join('\n');
 
 describe('página gerada', () => {
   test('tem o título da chamada e todos os serviços', () => {
@@ -36,6 +37,11 @@ describe('página gerada', () => {
   });
   test('os apps aparecem só em print, sem link para abrir', () => {
     for (const proibido of ['painel-financeiro-m2fm', 'vercel.app', 'site-prestador', 'workers.dev']) expect(html).not.toContain(proibido);
+  });
+  test('carrossel só rola para o lado (no celular, arrastar para cima não esvazia a tela do notebook)', () => {
+    const regra = css.match(/\.trilho\{[^}]*\}/)?.[0] ?? '';
+    // O build pode juntar as duas regras em "overflow:auto hidden" (x, y).
+    expect(regra).toMatch(/overflow:auto hidden|overflow-x:auto.*overflow-y:hidden|overflow-y:hidden.*overflow-x:auto/);
   });
   test('sem números inventados nem endereço local', () => {
     for (const proibido of ['500+', '98%', 'localhost']) expect(html).not.toContain(proibido);
