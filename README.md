@@ -42,7 +42,7 @@ Ele recorta a foto e o logo (os recortes ficam no topo do script, em `RECORTE_FO
 
 ## Publicar
 
-Enquanto o domínio não estiver ligado, `seo.url` em `src/data/site.ts` fica com o endereço `workers.dev` do site, para a prévia do link no WhatsApp funcionar.
+O endereço oficial é `https://glautomacao.com.br` (`seo.url` em `src/data/site.ts`). Ele é usado na prévia do link no WhatsApp e no Google.
 
 Cada `git push` na `main` publica sozinho no Cloudflare. Se o cabo da internet bloquear o GitHub, ligue a **ancoragem USB** do celular.
 

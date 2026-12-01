@@ -109,7 +109,6 @@ export const site = validarSite({
     titulo: 'GL Automação | Sites, chatbots e automação para pequenos negócios em Osasco',
     descricao:
       'Sites, chatbot de WhatsApp, planilhas automáticas e apps para pequenos negócios de Osasco e região. Fale direto com o Gabriel pelo WhatsApp.',
-    // Enquanto o domínio não funciona, use o endereço workers.dev. Depois troque para https://glautomacao.com.br
-    url: 'https://gl-automacao.gl-automacao.workers.dev',
+    url: 'https://glautomacao.com.br',
   },
 });
