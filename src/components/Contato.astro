@@ -1,0 +1,47 @@
+---
+import type { Site } from '../data/schema';
+import { linkWhatsApp } from '../lib/contato';
+interface Props { site: Site }
+const { contato, marca } = Astro.props.site;
+const ano = new Date().getFullYear();
+---
+
+<section id="contato" class="secao contato">
+  <div class="largura">
+    <h2>Vamos conversar?</h2>
+    <p class="dados">
+      <a href={`tel:+${contato.whatsapp}`}>{contato.telefoneExibicao}</a>
+      <span aria-hidden="true">·</span>
+      <a href={`mailto:${contato.email}`}>{contato.email}</a>
+      <span aria-hidden="true">·</span>
+      <span>{contato.regiao}</span>
+    </p>
+    <a class="btn" href={linkWhatsApp(contato.whatsapp, contato.mensagemWhatsapp)}>Chamar no WhatsApp</a>
+  </div>
+</section>
+<footer class="largura rodape">© {ano} {marca.nome} · {contato.regiao}</footer>
+
+<style>
+  .contato {
+    text-align: center;
+    padding-bottom: 40px;
+  }
+  .dados {
+    color: var(--suave);
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 10px 0 22px;
+  }
+  .dados a {
+    color: var(--texto);
+  }
+  .rodape {
+    text-align: center;
+    color: var(--suave);
+    font-size: 13px;
+    padding-block: 18px 30px;
+    border-top: 1px solid var(--borda);
+  }
+</style>

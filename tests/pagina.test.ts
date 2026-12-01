@@ -1,0 +1,41 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, test } from 'vitest';
+import { site } from '../src/data/site';
+
+// Lê o HTML gerado pelo `astro build` (o `npm test` roda o build antes).
+const html = readFileSync('dist/index.html', 'utf8');
+
+describe('página gerada', () => {
+  test('tem o título da chamada e todos os serviços', () => {
+    for (const parte of site.chamada.titulo) expect(html).toContain(parte);
+    for (const s of site.servicos) expect(html).toContain(s.nome);
+  });
+  test('botões apontam para o WhatsApp', () => {
+    expect(html).toContain(`https://wa.me/${site.contato.whatsapp}?text=`);
+  });
+  test('tem dados estruturados e prévia do link', () => {
+    expect(html).toContain('application/ld+json');
+    expect(html).toContain('property="og:image"');
+  });
+  test('aparece no Google', () => {
+    expect(html).not.toContain('noindex');
+  });
+  test('não publica endereço', () => {
+    for (const proibido of ['streetAddress', 'postalCode', 'Bussocaba', 'CEP']) expect(html).not.toContain(proibido);
+  });
+  test('legendas dizem o tipo de cada tela', () => {
+    expect(html).toContain('Exemplo: site para eletricista');
+    expect(html).toContain('Projeto próprio:');
+  });
+  test('links externos abrem em nova aba', () => {
+    const externos = [...html.matchAll(/<a\b[^>]*href="https:\/\/(?!wa\.me)[^"]*"[^>]*>/g)].map((m) => m[0]);
+    expect(externos.length).toBeGreaterThan(0);
+    for (const a of externos) {
+      expect(a, a).toContain('target="_blank"');
+      expect(a, a).toContain('rel="noopener"');
+    }
+  });
+  test('sem números inventados nem endereço local', () => {
+    for (const proibido of ['500+', '98%', 'localhost']) expect(html).not.toContain(proibido);
+  });
+});

@@ -1,0 +1,107 @@
+---
+import type { Site } from '../data/schema';
+import TelaConteudo from './TelaConteudo.astro';
+interface Props { site: Site }
+const { servicos, telas } = Astro.props.site;
+const telaDe = (id: string) => telas.find((t) => t.id === id)!;
+---
+
+<section id="servicos" class="secao">
+  <div class="largura">
+    <h2>O que eu faço</h2>
+    <p class="intro">Arraste para o lado ou use as setas para ver todos.</p>
+    <div
+      class="carrossel"
+      data-carrossel
+      data-intervalo=""
+      data-por-vez="3"
+      aria-roledescription="carrossel"
+      aria-label="Serviços"
+      tabindex="0"
+    >
+      <div class="trilho cards" data-trilho>
+        {servicos.map((s) => (
+          <article data-tela class="vidro card">
+            <div class="mini" aria-hidden="true">
+              <TelaConteudo tela={telaDe(s.previa)} larguras={[400]} sizes="340px" compacto />
+            </div>
+            <h3><span aria-hidden="true">{s.icone}</span> {s.nome}</h3>
+            <p class="resumo">{s.resumo}</p>
+            <ul>
+              {s.vantagens.map((v) => <li>{v}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+      <button class="seta esq" data-anterior type="button" aria-label="Serviço anterior">‹</button>
+      <button class="seta dir" data-proximo type="button" aria-label="Próximo serviço">›</button>
+      <div class="pontos" data-pontos></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .carrossel {
+    position: relative;
+    border-radius: 16px;
+  }
+  .cards {
+    gap: 16px;
+  }
+  .cards > .card {
+    flex: 0 0 calc((100% - 32px) / 3);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .mini {
+    border-radius: 10px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--borda);
+  }
+  h3 {
+    font-size: 19px;
+  }
+  .resumo {
+    margin: 0;
+    color: var(--suave);
+    font-size: 14.5px;
+  }
+  ul {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--texto);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .seta {
+    position: absolute;
+    top: 70px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--borda);
+    background: rgba(10, 21, 48, 0.9);
+    color: var(--texto);
+    font-size: 22px;
+    cursor: pointer;
+  }
+  .esq {
+    left: -14px;
+  }
+  .dir {
+    right: -14px;
+  }
+  @media (max-width: 760px) {
+    .cards > .card {
+      flex-basis: 86%;
+    }
+    .esq {
+      left: -6px;
+    }
+    .dir {
+      right: -6px;
+    }
+  }
+</style>

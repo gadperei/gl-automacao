@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/marca/logo.png';
+import type { Site } from '../data/schema';
+import { linkWhatsApp } from '../lib/contato';
+interface Props { site: Site }
+const { marca, contato } = Astro.props.site;
+---
+
+<header class="largura topo">
+  <a class="marca" href="#inicio" aria-label={`${marca.nome}, início`}>
+    <Image src={logo} alt="" width={44} height={44} />
+    <span>{marca.nome}<small>{marca.subtitulo}</small></span>
+  </a>
+  <nav aria-label="Seções">
+    <a href="#servicos">Serviços</a>
+    <a href="#trabalhos">Trabalhos</a>
+    <a href="#sobre">Sobre</a>
+  </nav>
+  <a class="btn" href={linkWhatsApp(contato.whatsapp, contato.mensagemWhatsapp)}>Falar no WhatsApp</a>
+</header>
+
+<style>
+  .topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 18px;
+  }
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 17px;
+  }
+  .marca :global(img) {
+    border-radius: 12px;
+  }
+  .marca small {
+    display: block;
+    font: 600 9px var(--corpo);
+    letter-spacing: 0.28em;
+    color: var(--suave);
+  }
+  nav {
+    display: flex;
+    gap: 26px;
+    font-size: 15px;
+  }
+  nav a {
+    color: var(--suave);
+    text-decoration: none;
+  }
+  nav a:hover {
+    color: var(--texto);
+  }
+  @media (max-width: 760px) {
+    nav {
+      display: none;
+    }
+    .topo .btn {
+      padding: 10px 16px;
+      font-size: 14px;
+    }
+  }
+</style>

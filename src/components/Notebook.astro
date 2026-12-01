@@ -1,0 +1,91 @@
+---
+import type { Site } from '../data/schema';
+import { legendaCompleta } from '../lib/contato';
+import TelaConteudo from './TelaConteudo.astro';
+interface Props { site: Site }
+const { telas } = Astro.props.site;
+---
+
+<section id="trabalhos" class="largura notebook-secao" aria-label="Trabalhos">
+  <div
+    class="notebook"
+    data-carrossel
+    data-intervalo="4000"
+    data-por-vez="1"
+    aria-roledescription="carrossel"
+    aria-label="Trabalhos em destaque. Use as setas do teclado para passar."
+    tabindex="0"
+  >
+    <div class="tela">
+      <div class="trilho" data-trilho>
+        {telas.map((t) => (
+          <div data-tela data-legenda={legendaCompleta(t)} class="slide">
+            <TelaConteudo tela={t} larguras={[400, 760, 1280]} sizes="(max-width: 780px) 92vw, 720px" />
+            {t.link && (
+              <a class="ver" href={t.link.url} target="_blank" rel="noopener">{t.link.texto} ↗</a>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="base"></div>
+    <div class="pontos" data-pontos></div>
+    <p class="legenda" data-legenda aria-live="polite">{legendaCompleta(telas[0])}</p>
+  </div>
+</section>
+
+<style>
+  .notebook-secao {
+    padding-block: 40px 20px;
+    overflow-x: clip;
+  }
+  .notebook {
+    width: min(760px, 100%);
+    margin: 0 auto;
+    border-radius: 18px;
+  }
+  .tela {
+    background: #0b1222;
+    border: 10px solid #1b2335;
+    border-bottom-width: 14px;
+    border-radius: 16px 16px 6px 6px;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+  .trilho {
+    height: 100%;
+  }
+  .slide {
+    position: relative;
+    height: 100%;
+  }
+  .ver {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    background: rgba(5, 11, 26, 0.85);
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .base {
+    height: 14px;
+    margin: 0 -4%;
+    background: linear-gradient(#2a3348, #121826);
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 18px 30px rgba(0, 0, 0, 0.45);
+  }
+  .legenda {
+    text-align: center;
+    color: var(--suave);
+    font-size: 15px;
+    margin: 10px auto 0;
+    min-height: 3em;
+    max-width: 560px;
+  }
+</style>

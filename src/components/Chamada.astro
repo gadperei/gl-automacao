@@ -1,0 +1,52 @@
+---
+import type { Site } from '../data/schema';
+import { linkWhatsApp } from '../lib/contato';
+interface Props { site: Site }
+const { chamada, contato } = Astro.props.site;
+---
+
+<section id="inicio" class="largura chamada">
+  <p class="linha">{chamada.linha}</p>
+  <h1>{chamada.titulo[0]}<br /><span class="grad">{chamada.titulo[1]}</span></h1>
+  <p class="frase">{chamada.frase}</p>
+  <div class="acoes">
+    <a class="btn" href={linkWhatsApp(contato.whatsapp, contato.mensagemWhatsapp)}>Pedir orçamento no WhatsApp</a>
+    <a class="btn fantasma" href="#trabalhos">Ver trabalhos</a>
+  </div>
+</section>
+
+<style>
+  .chamada {
+    text-align: center;
+    padding-top: 36px;
+  }
+  .linha {
+    color: var(--ciano);
+    font-weight: 600;
+    margin: 0 0 12px;
+  }
+  h1 {
+    font-weight: 800;
+    font-size: clamp(38px, 6.4vw, 66px);
+    line-height: 1.03;
+    letter-spacing: -0.02em;
+  }
+  .grad {
+    background: linear-gradient(90deg, var(--ciano), var(--azul) 55%, var(--violeta));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .frase {
+    color: var(--suave);
+    font-size: 18px;
+    max-width: 580px;
+    margin: 16px auto 24px;
+  }
+  .acoes {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+</style>

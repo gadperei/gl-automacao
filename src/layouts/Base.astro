@@ -1,0 +1,179 @@
+---
+import '@fontsource-variable/sora';
+import '@fontsource-variable/manrope';
+import type { Site } from '../data/schema';
+import { dadosEstruturados } from '../lib/seo';
+
+interface Props {
+  site: Site;
+}
+const { site } = Astro.props;
+const og = site.seo.url + '/og.png';
+const jsonLd = JSON.stringify(dadosEstruturados(site)).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{site.seo.titulo}</title>
+    <meta name="description" content={site.seo.descricao} />
+    <link rel="canonical" href={site.seo.url} />
+    <meta name="theme-color" content="#050B1A" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={site.seo.titulo} />
+    <meta property="og:description" content={site.seo.descricao} />
+    <meta property="og:url" content={site.seo.url} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #050b1a;
+    --azul: #2f7bff;
+    --ciano: #3fd0ff;
+    --violeta: #7a5cff;
+    --texto: #eaf1ff;
+    --suave: #8fa3c7;
+    --vidro: rgba(255, 255, 255, 0.055);
+    --borda: rgba(120, 170, 255, 0.2);
+    --display: 'Sora Variable', 'Segoe UI', system-ui, sans-serif;
+    --corpo: 'Manrope Variable', 'Segoe UI', system-ui, sans-serif;
+    color-scheme: dark;
+  }
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    font-family: var(--corpo);
+    color: var(--texto);
+    background: radial-gradient(1200px 560px at 50% -8%, #14306b 0, var(--bg) 62%) no-repeat, var(--bg);
+    line-height: 1.55;
+    -webkit-text-size-adjust: 100%;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--display);
+    line-height: 1.1;
+    margin: 0;
+    text-wrap: balance;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+  a {
+    color: inherit;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ciano);
+    outline-offset: 3px;
+  }
+  .largura {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+  .secao {
+    padding-block: 56px;
+  }
+  .secao > .largura > h2 {
+    font-size: clamp(24px, 3.4vw, 32px);
+    margin-bottom: 8px;
+  }
+  .secao .intro {
+    color: var(--suave);
+    margin: 0 0 22px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 22px;
+    min-height: 46px;
+    font: 700 15px var(--corpo);
+    color: #fff;
+    text-decoration: none;
+    background: linear-gradient(90deg, var(--azul), var(--violeta));
+    box-shadow: 0 8px 24px rgba(47, 123, 255, 0.35);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .btn.fantasma {
+    background: var(--vidro);
+    border: 1px solid var(--borda);
+    box-shadow: none;
+  }
+  .vidro {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    padding: 18px;
+  }
+  .pontos {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 16px;
+  }
+  .pontos button {
+    width: 10px;
+    height: 10px;
+    border-radius: 99px;
+    border: 0;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.28);
+    cursor: pointer;
+    transition: width 0.25s;
+  }
+  .pontos button[aria-current='true'] {
+    width: 28px;
+    background: linear-gradient(90deg, var(--ciano), var(--azul));
+  }
+  .trilho {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .trilho::-webkit-scrollbar {
+    display: none;
+  }
+  .trilho > [data-tela] {
+    scroll-snap-align: start;
+    flex: 0 0 100%;
+    min-width: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .pontos button {
+      transition: none;
+    }
+  }
+</style>

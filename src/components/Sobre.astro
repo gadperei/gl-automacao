@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import foto from '../assets/marca/foto.jpg';
+import type { Site } from '../data/schema';
+interface Props { site: Site }
+const { sobre } = Astro.props.site;
+---
+
+<section id="sobre" class="secao">
+  <div class="largura">
+    <h2>Quem faz</h2>
+    <div class="sobre">
+      <Image src={foto} alt="Foto do Gabriel, da GL Automação" width={160} height={160} class="foto" />
+      <div>
+        <h3>{sobre.titulo}</h3>
+        {sobre.paragrafos.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sobre {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 28px;
+    align-items: center;
+    margin-top: 18px;
+  }
+  .foto {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--ciano);
+    box-shadow: 0 0 0 6px rgba(63, 208, 255, 0.12), 0 18px 40px rgba(0, 0, 0, 0.45);
+  }
+  h3 {
+    font-size: 24px;
+    margin-bottom: 8px;
+  }
+  p {
+    color: var(--suave);
+    margin: 0 0 10px;
+    max-width: 64ch;
+  }
+  @media (max-width: 640px) {
+    .sobre {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      text-align: center;
+    }
+  }
+</style>

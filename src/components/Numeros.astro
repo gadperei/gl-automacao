@@ -1,0 +1,40 @@
+---
+import type { Site } from '../data/schema';
+interface Props { site: Site }
+const { numeros } = Astro.props.site;
+---
+
+{numeros.length > 0 && (
+  <div class="largura faixa">
+    <dl class="vidro">
+      {numeros.map((n) => (
+        <div><dt>{n.valor}</dt><dd>{n.rotulo}</dd></div>
+      ))}
+    </dl>
+  </div>
+)}
+
+<style>
+  .faixa {
+    display: flex;
+    justify-content: center;
+  }
+  dl {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0;
+    padding: 16px 30px;
+  }
+  dt {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 26px;
+  }
+  dd {
+    margin: 0;
+    color: var(--suave);
+    font-size: 13.5px;
+  }
+</style>

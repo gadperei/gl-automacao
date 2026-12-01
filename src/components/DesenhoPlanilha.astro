@@ -1,0 +1,47 @@
+---
+const linhas = [
+  ['Ana', 'Troca de quadro', 'R$ 900', 'Pago'],
+  ['Paulo', 'Chuveiro', 'R$ 180', 'Pago'],
+  ['Márcia', 'Tomada', 'R$ 120', 'Pendente'],
+  ['José', 'Padrão Enel', 'R$ 1.400', 'Pendente'],
+];
+---
+
+<div class="plan" role="img" aria-label="Exemplo de planilha de serviços com status de pagamento e total a receber">
+  <div class="h">Cliente</div><div class="h">Serviço</div><div class="h">Valor</div><div class="h">Status</div>
+  {linhas.map(([c, s, v, st]) => (
+    <>
+      <div>{c}</div><div>{s}</div><div>{v}</div><div class={st === 'Pago' ? 'ok' : 'pend'}>{st}</div>
+    </>
+  ))}
+  <div class="h">A receber</div><div></div><div class="h">R$ 1.520</div><div></div>
+</div>
+
+<style>
+  .plan {
+    height: 100%;
+    background: #fff;
+    color: #1a2238;
+    font-family: system-ui, sans-serif;
+    font-size: clamp(9px, 1.4vw, 13px);
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1fr 1fr;
+    align-content: start;
+  }
+  .plan div {
+    border: 1px solid #e3e7ef;
+    padding: 7px 9px;
+  }
+  .h {
+    background: #eef3ff;
+    font-weight: 700;
+  }
+  .ok {
+    color: #0a7a42;
+    font-weight: 700;
+  }
+  .pend {
+    color: #b45309;
+    font-weight: 700;
+  }
+</style>

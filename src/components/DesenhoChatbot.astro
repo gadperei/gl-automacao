@@ -1,0 +1,55 @@
+---
+interface Props { compacto?: boolean }
+const { compacto = false } = Astro.props;
+---
+
+<div class="chat" role="img" aria-label="Exemplo de conversa com o chatbot de uma lanchonete no WhatsApp">
+  <div class="cab">Lanchonete do Bairro</div>
+  <div class="msgs">
+    <p class="m eu">Boa noite, ainda tá aberto?</p>
+    <p class="m">Sim! Até 23h. Quer ver o cardápio? Digite 1</p>
+    {!compacto && (
+      <>
+        <p class="m eu">1</p>
+        <p class="m">🍔 X-Salada R$ 22 · 🍟 Batata R$ 15 · 🥤 Refri R$ 7<br />Qual vai ser?</p>
+        <p class="m eu">1 X-Salada e 1 refri</p>
+        <p class="m">Anotado! Total R$ 29. Retirada ou entrega?</p>
+      </>
+    )}
+  </div>
+</div>
+
+<style>
+  .chat {
+    height: 100%;
+    background: #e5ddd5;
+    color: #111;
+    font-family: system-ui, sans-serif;
+    font-size: clamp(10px, 1.5vw, 14px);
+    display: flex;
+    flex-direction: column;
+  }
+  .cab {
+    background: #075e54;
+    color: #fff;
+    padding: 8px 14px;
+    font-weight: 600;
+  }
+  .msgs {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .m {
+    margin: 0;
+    max-width: 72%;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: #fff;
+  }
+  .m.eu {
+    align-self: flex-end;
+    background: #dcf8c6;
+  }
+</style>
