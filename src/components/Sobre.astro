@@ -10,7 +10,7 @@ const { sobre } = Astro.props.site;
   <div class="largura">
     <h2>Quem faz</h2>
     <div class="sobre">
-      <Image src={foto} alt="Foto do Gabriel, da GL Automação" width={160} height={160} class="foto" />
+      <Image src={foto} alt="Foto do Gabriel, da GL Automação" width={160} height={160} densities={[1, 2]} class="foto" />
       <div>
         <h3>{sobre.titulo}</h3>
         {sobre.paragrafos.map((p) => <p>{p}</p>)}

@@ -42,6 +42,8 @@ Ele recorta a foto e o logo (os recortes ficam no topo do script, em `RECORTE_FO
 
 ## Publicar
 
+Enquanto o domínio não estiver ligado, `seo.url` em `src/data/site.ts` fica com o endereço `workers.dev` do site, para a prévia do link no WhatsApp funcionar.
+
 Cada `git push` na `main` publica sozinho no Cloudflare. Se o cabo da internet bloquear o GitHub, ligue a **ancoragem USB** do celular.
 
 Primeira vez: Cloudflare → **Workers & Pages → Create** → importar o repositório `gl-automacao` → build `npm run build`, saída `dist`, variável `NODE_VERSION` = `22`.
@@ -52,7 +54,8 @@ Primeira vez: Cloudflare → **Workers & Pages → Create** → importar o repos
 2. Cloudflare → **Add a domain** → `glautomacao.com.br` → plano **Free**. Ele mostra **2 servidores DNS**.
 3. registro.br → seu domínio → **Alterar servidores DNS** → cole os 2 servidores do Cloudflare. A ativação pode levar algumas horas.
 4. Cloudflare → Worker `gl-automacao` → **Settings → Domains & Routes → Add → Custom domain** → `glautomacao.com.br`. Repita com `www.glautomacao.com.br`.
-5. Abra `https://glautomacao.com.br` e mande o link para você mesmo no WhatsApp para ver a prévia.
+5. Em `src/data/site.ts`, troque `seo.url` do endereço `workers.dev` para `https://glautomacao.com.br`, rode `npm.cmd test` e faça o push.
+6. Abra `https://glautomacao.com.br` e mande o link para você mesmo no WhatsApp para ver a prévia.
 
 ## Aparecer no Google Maps (recomendado)
 

@@ -56,4 +56,18 @@ describe('validarSite', () => {
     c.servicos[0].vantagens = ['a', 'b'];
     expect(() => validarSite(c)).toThrow(/servicos/);
   });
+  test('tira a barra do fim do endereço do site', () => {
+    const c = copia();
+    c.seo.url = 'https://exemplo.com.br/';
+    expect(validarSite(c).seo.url).toBe('https://exemplo.com.br');
+  });
+
+  test('mensagens de erro em português', () => {
+    const c = copia();
+    c.telas[0].imagen = 'x';
+    c.contato.email = 'nao-e-email';
+    let msg = '';
+    try { validarSite(c); } catch (e) { msg = (e as Error).message; }
+    expect(msg).not.toMatch(/Unrecognized|Invalid/);
+  });
 });

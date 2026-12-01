@@ -38,4 +38,17 @@ describe('página gerada', () => {
   test('sem números inventados nem endereço local', () => {
     for (const proibido of ['500+', '98%', 'localhost']) expect(html).not.toContain(proibido);
   });
+  test('menu tem Início, Serviços, Trabalhos e Sobre', () => {
+    const nav = html.match(/<nav[\s\S]*?<\/nav>/)![0];
+    for (const a of ['#inicio', '#servicos', '#trabalhos', '#sobre']) expect(nav).toContain(`href="${a}"`);
+  });
+  test('logo e foto nítidos em tela de celular (versão 2x)', () => {
+    const imgs = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
+    const foto = imgs.find((i) => i.includes('Foto do Gabriel'))!;
+    expect(foto).toMatch(/srcset="[^"]* 2x/);
+    expect(imgs.some((i) => i.includes('/_astro/logo') && / 2x/.test(i))).toBe(true);
+  });
+  test('prévia do link aponta para o endereço do site', () => {
+    expect(html).toContain(`property="og:image" content="${site.seo.url}/og.png"`);
+  });
 });

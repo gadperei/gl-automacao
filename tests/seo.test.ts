@@ -9,7 +9,7 @@ describe('dadosEstruturados', () => {
     expect(d.name).toBe('GL Automação');
     expect(d.telephone).toBe('+5511925995330');
     expect(d.email).toBe('glautomacaotecnologia@gmail.com');
-    expect(d.image).toBe('https://glautomacao.com.br/og.png');
+    expect(d.image).toBe(site.seo.url + '/og.png');
   });
   test('atende 4 cidades', () => {
     expect(d.areaServed).toHaveLength(4);

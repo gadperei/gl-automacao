@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+z.config(z.locales.pt()); // mensagens de erro do Zod em português
+
 /** Deixa só os dígitos e garante o código do Brasil (55) na frente. */
 export function normalizarWhatsapp(entrada: string): string {
   let digitos = entrada.replace(/\D/g, '');
@@ -73,7 +75,7 @@ const schemaSite = z
       cidades: z.array(texto).min(1),
       mensagemWhatsapp: texto,
     }),
-    seo: z.strictObject({ titulo: texto, descricao: texto, url: z.url() }),
+    seo: z.strictObject({ titulo: texto, descricao: texto, url: z.url().transform((u) => u.replace(/\/+$/, '')) }),
   })
   .superRefine((s, ctx) => {
     const telas = new Set(s.telas.map((t) => t.id));

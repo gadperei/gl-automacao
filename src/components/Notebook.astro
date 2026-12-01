@@ -29,8 +29,11 @@ const { telas } = Astro.props.site;
       </div>
     </div>
     <div class="base"></div>
-    <div class="pontos" data-pontos></div>
-    <p class="legenda" data-legenda aria-live="polite">{legendaCompleta(telas[0])}</p>
+    <div class="controles">
+      <div class="pontos" data-pontos></div>
+      <button class="pausar" type="button" data-pausar aria-pressed="false">Pausar</button>
+    </div>
+    <p class="legenda" data-legenda aria-live="off">{legendaCompleta(telas[0])}</p>
   </div>
 </section>
 
@@ -79,6 +82,25 @@ const { telas } = Astro.props.site;
     background: linear-gradient(#2a3348, #121826);
     border-radius: 0 0 18px 18px;
     box-shadow: 0 18px 30px rgba(0, 0, 0, 0.45);
+  }
+  .controles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .controles .pontos {
+    margin-top: 0;
+  }
+  .pausar {
+    font: 600 13px var(--corpo);
+    color: var(--suave);
+    background: var(--vidro);
+    border: 1px solid var(--borda);
+    border-radius: 999px;
+    padding: 6px 12px;
+    cursor: pointer;
   }
   .legenda {
     text-align: center;
