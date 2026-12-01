@@ -29,11 +29,13 @@ describe('página gerada', () => {
   });
   test('links externos abrem em nova aba', () => {
     const externos = [...html.matchAll(/<a\b[^>]*href="https:\/\/(?!wa\.me)[^"]*"[^>]*>/g)].map((m) => m[0]);
-    expect(externos.length).toBeGreaterThan(0);
     for (const a of externos) {
       expect(a, a).toContain('target="_blank"');
       expect(a, a).toContain('rel="noopener"');
     }
+  });
+  test('os apps aparecem só em print, sem link para abrir', () => {
+    for (const proibido of ['painel-financeiro-m2fm', 'vercel.app', 'site-prestador', 'workers.dev']) expect(html).not.toContain(proibido);
   });
   test('sem números inventados nem endereço local', () => {
     for (const proibido of ['500+', '98%', 'localhost']) expect(html).not.toContain(proibido);

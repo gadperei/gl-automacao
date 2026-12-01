@@ -18,14 +18,12 @@ export const site = validarSite({
       tipo: 'exemplo',
       legenda: 'site para eletricista, com o pedido de orçamento chegando organizado no WhatsApp',
       imagem: 'volt-certo.png',
-      link: { texto: 'Ver o exemplo', url: 'https://site-prestador.gl-automacao.workers.dev' },
     },
     {
       id: 'painel-financeiro',
       tipo: 'projeto-proprio',
       legenda: 'app de finanças com entradas, gastos e saldo do mês',
       imagem: 'painel-financeiro.png',
-      link: { texto: 'Ver ao vivo', url: 'https://painel-financeiro-m2fm.vercel.app/' },
     },
     {
       id: 'chatbot',

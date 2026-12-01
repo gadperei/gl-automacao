@@ -29,7 +29,7 @@ describe('validarSite', () => {
 
   test('rejeita link sem https', () => {
     const c = copia();
-    c.telas[0].link.url = 'http://x';
+    c.telas[0].link = { texto: 'Ver', url: 'http://x' };
     expect(() => validarSite(c)).toThrow(/telas/);
   });
 
