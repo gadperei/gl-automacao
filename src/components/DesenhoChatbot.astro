@@ -40,6 +40,12 @@ const { compacto = false } = Astro.props;
     display: flex;
     flex-direction: column;
     gap: 6px;
+    /* Como no WhatsApp: se a conversa não cabe (tela pequena), as últimas mensagens ficam
+       visíveis embaixo e as primeiras somem sob o cabeçalho. */
+    flex: 1;
+    min-height: 0;
+    justify-content: flex-end;
+    overflow: hidden;
   }
   .m {
     margin: 0;

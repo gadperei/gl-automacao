@@ -43,6 +43,11 @@ describe('página gerada', () => {
     // O build pode juntar as duas regras em "overflow:auto hidden" (x, y).
     expect(regra).toMatch(/overflow:auto hidden|overflow-x:auto.*overflow-y:hidden|overflow-y:hidden.*overflow-x:auto/);
   });
+  test('desenho do chatbot mostra as últimas mensagens quando a tela é pequena (como no WhatsApp)', () => {
+    const regra = css.match(/\.msgs\[[^\]]*\]\{[^}]*\}/)?.[0] ?? '';
+    expect(regra).toContain('justify-content:flex-end');
+    expect(regra).toContain('overflow:hidden');
+  });
   test('sem números inventados nem endereço local', () => {
     for (const proibido of ['500+', '98%', 'localhost']) expect(html).not.toContain(proibido);
   });
